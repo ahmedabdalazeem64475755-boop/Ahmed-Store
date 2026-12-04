@@ -32,7 +32,8 @@ body{background:radial-gradient(circle at top,#1e293b,#090d16);color:#f8fafc;min
 .login-drawer-btn{width:100%;padding:12px;border-radius:12px;background:linear-gradient(90deg,#0284c7,#38bdf8);color:#04101d;font-weight:800;cursor:pointer;border:none}
 .drawer-socials{text-align:center;color:#94a3b8;font-size:.8rem}
 .drawer-social-row{display:flex;justify-content:center;gap:12px;margin-top:8px}
-.drawer-social-row a{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-size:20px}
+.drawer-social-row a{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none}
+.drawer-social-row a svg{width:23px;height:23px;fill:currentColor}
 .auth-card{background:#1e293b;border:1px solid #38bdf8;border-radius:24px;padding:26px 18px}
 .auth-title{font-size:1.4rem;font-weight:900;text-align:center;margin-bottom:6px}
 .auth-sub{font-size:.88rem;color:#94a3b8;text-align:center;margin-bottom:18px}
@@ -103,6 +104,11 @@ label{display:block;font-weight:700;margin-bottom:7px}
 .order-number-pill{display:inline-block;background:#090d16;border:1px solid #38bdf8;color:#38bdf8;padding:8px 18px;border-radius:999px;margin-bottom:14px;font-weight:800}
 .new-order-btn{width:100%;padding:13px;border:1px solid #38bdf8;border-radius:12px;background:rgba(2,132,199,.28);color:#fff;font-weight:800;cursor:pointer;margin-bottom:10px}
 .home-return-btn{width:100%;padding:11px;border:1px solid #334155;border-radius:12px;background:#0f172a;color:#cbd5e1;cursor:pointer}
+.admin-search-box{display:flex;align-items:center;gap:8px;background:#090d16;border:1px solid #334155;border-radius:12px;padding:4px 8px;margin-bottom:12px}
+.admin-search-box:focus-within{border-color:#fbbf24}
+.admin-search-box input{border:none;background:transparent;padding:8px 6px;font-size:.92rem}
+.admin-search-btn{width:38px;height:38px;border-radius:10px;border:1px solid rgba(251,191,36,.4);background:rgba(251,191,36,.14);color:#fbbf24;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:17px;flex-shrink:0}
+.admin-clear-btn{width:34px;height:34px;border-radius:9px;border:none;background:transparent;color:#94a3b8;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;flex-shrink:0}
 .admin-filter{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
 .admin-filter button{flex:1;min-width:70px;padding:10px 6px;border-radius:10px;background:#090d16;color:#fff;cursor:pointer;border:1px solid #334155;font-size:.85rem;font-weight:700}
 .admin-filter button.active{background:#0284c7;border-color:#38bdf8;color:#fff;box-shadow:0 0 12px rgba(56,189,248,.5)}
@@ -131,20 +137,20 @@ label{display:block;font-weight:700;margin-bottom:7px}
 <div class="top-nav-bar"><div class="brand-mini">𝔸𝕙𝕞𝕖𝕕 𝕊𝕥𝕠𝕣𝕖</div><div class="nav-left-actions"><button type="button" class="icon-nav-btn" onclick="goHome()">🏠</button><button type="button" class="icon-nav-btn" onclick="openDrawer()">☰</button></div></div>
 <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
 <aside class="side-drawer" id="sideDrawer">
-<div class="drawer-header"><span class="drawer-title">القائمة</span><button class="close-drawer-btn" onclick="closeDrawer()">إغلاق</button></div>
+<div class="drawer-header"><span class="drawer-title">القائمة</span><button type="button" class="close-drawer-btn" onclick="closeDrawer()">إغلاق</button></div>
 <div class="drawer-user-box"><div id="drawerAvatar" style="font-size:32px">👤</div><div class="drawer-user-email" id="drawerUserEmail">ضيف - بدون تسجيل دخول</div><div style="color:#38bdf8;font-weight:800;font-size:.9rem" id="drawerUserName"></div><div class="drawer-user-role" id="drawerUserRole">تصفح بحرية، سجل دخول لإتمام الدفع</div><div id="drawerAdminBadge" class="admin-badge hidden">👑 أدمن - لوحة الطلبات متاحة</div></div>
-<button class="drawer-item-btn" onclick="goHome()">الرئيسية <span>🏠</span></button>
-<button class="drawer-item-btn" onclick="showScreen('orderScreen')">شحن فري فاير <span>💎</span></button>
-<button class="drawer-item-btn" onclick="goProfile()">الملف الشخصي <span>👤</span></button>
-<button class="drawer-item-btn" onclick="goHistory()">السجلات <span>📋</span></button>
-<button id="drawerAdminBtn" class="drawer-item-btn admin hidden" onclick="goAdmin()">🛠️ لوحة الطلبات <span>100 ›</span></button>
+<button type="button" class="drawer-item-btn" onclick="goHome()">الرئيسية <span>🏠</span></button>
+<button type="button" class="drawer-item-btn" onclick="showScreen('orderScreen')">شحن فري فاير <span>💎</span></button>
+<button type="button" class="drawer-item-btn" onclick="goProfile()">الملف الشخصي <span>👤</span></button>
+<button type="button" class="drawer-item-btn" onclick="goHistory()">السجلات <span>📋</span></button>
+<button type="button" id="drawerAdminBtn" class="drawer-item-btn admin hidden" onclick="goAdmin()">🛠️ لوحة الطلبات <span>100 ›</span></button>
 <div style="height:1px;background:#334155"></div>
-<button id="drawerLoginBtn" class="login-drawer-btn" onclick="showScreen('authScreen')">تسجيل دخول / إنشاء حساب</button>
-<button id="logoutBtn" class="logout-btn hidden" onclick="doLogout()">تسجيل الخروج</button>
-<div class="drawer-socials">مواقع التواصل<div class="drawer-social-row"><a href="https://wa.me/249964475755" target="_blank" style="background:#22c55e">💚</a><a href="https://www.facebook.com/profile.php?id=100081893604549" target="_blank" style="background:#2563eb">f</a><a href="https://t.me/ahmeddabdo" target="_blank" style="background:#0ea5e9">✈️</a></div></div>
+<button type="button" id="drawerLoginBtn" class="login-drawer-btn" onclick="showScreen('authScreen')">تسجيل دخول / إنشاء حساب</button>
+<button type="button" id="logoutBtn" class="logout-btn hidden" onclick="doLogout()">تسجيل الخروج</button>
+<div class="drawer-socials">مواقع التواصل<div class="drawer-social-row"><a href="https://wa.me/249964475755" target="_blank" rel="noopener noreferrer" aria-label="واتساب" title="واتساب" style="background:#25D366"><svg viewBox="0 0 32 32"><path d="M16 3C8.82 3 3 8.82 3 16c0 2.54.73 4.91 2 6.91L3.57 28.43l5.69-1.49A12.92 12.92 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm6.73 18.42c-.28.79-1.64 1.51-2.26 1.6-.58.09-1.32.12-2.13-.14-.49-.16-1.12-.36-1.92-.71-3.38-1.46-5.58-4.88-5.75-5.11-.17-.23-1.37-1.82-1.37-3.48 0-1.66.87-2.48 1.18-2.82.31-.34.68-.43.91-.43.23 0 .46 0 .66.01.21.01.5-.08.78.6.28.68.96 2.35 1.05 2.52.09.17.15.37.03.6-.12.23-.18.37-.35.57-.17.2-.36.44-.52.59-.17.17-.35.35-.15.69.2.34.89 1.47 1.92 2.38 1.32 1.18 2.43 1.54 2.78 1.71.35.17.55.14.75-.09.2-.23.86-1 1.09-1.35.23-.35.46-.29.78-.17.32.11 2.01.95 2.35 1.12.35.17.58.26.66.4.09.14.09.84-.19 1.63z"/></svg></a><a href="https://www.facebook.com/profile.php?id=100081893604549" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك" title="فيسبوك" style="background:#1877F2"><svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg></a><a href="https://t.me/ahmeddabdo" target="_blank" rel="noopener noreferrer" aria-label="تليجرام" title="تليجرام" style="background:#26A5E4"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg></a></div></div>
 </aside>
 
-<section class="screen" id="authScreen"><div class="auth-card"><div class="store-hero-name">𝔸𝕙𝕞𝕖𝕕 𝕊𝕥𝕠𝕣𝕖</div><h1 class="auth-title">سجل دخولك لإتمام الدفع</h1><p class="auth-sub">طلبك محفوظ، بعد الدخول حنكمل طوالي 🔒</p><div class="auth-tabs"><button type="button" class="auth-tab-btn active" id="loginTabBtn" onclick="setAuthMode('login')">تسجيل دخول</button><button type="button" class="auth-tab-btn" id="signupTabBtn" onclick="setAuthMode('signup')">إنشاء حساب</button></div><div class="field"><label>البريد الإلكتروني</label><input type="email" id="authEmail" placeholder="example@gmail.com"></div><div class="field"><label>كلمة المرور</label><input type="password" id="authPassword" placeholder="••••••••"><button type="button" class="forgot-link" onclick="openForgotPopup()">نسيت كلمة السر؟</button></div><button class="primary-action-btn" id="emailAuthSubmitBtn" onclick="doEmailAuth()">دخول بالبريد الإلكتروني</button><div class="auth-or">أو</div><button type="button" class="google-btn" onclick="loginWithGoogle()"><span class="g">G</span> المتابعة مع Google</button><div class="submit-error-box" id="authErrorBox"></div><button type="button" class="home-return-btn" style="margin-top:12px" onclick="goHome()">← رجوع بدون تسجيل دخول</button></div></section>
+<section class="screen" id="authScreen"><div class="auth-card"><div class="store-hero-name">𝔸𝕙𝕞𝕖𝕕 𝕊𝕥𝕠𝕣𝕖</div><h1 class="auth-title">سجل دخولك لإتمام الدفع</h1><p class="auth-sub">طلبك محفوظ، بعد الدخول حنكمل طوالي 🔒</p><div class="auth-tabs"><button type="button" class="auth-tab-btn active" id="loginTabBtn" onclick="setAuthMode('login')">تسجيل دخول</button><button type="button" class="auth-tab-btn" id="signupTabBtn" onclick="setAuthMode('signup')">إنشاء حساب</button></div><div class="field"><label>البريد الإلكتروني</label><input type="email" id="authEmail" placeholder="example@gmail.com"></div><div class="field"><label>كلمة المرور</label><input type="password" id="authPassword" placeholder="••••••••"><button type="button" class="forgot-link" onclick="openForgotPopup()">نسيت كلمة السر؟</button></div><button type="button" class="primary-action-btn" id="emailAuthSubmitBtn" onclick="doEmailAuth()">دخول بالبريد الإلكتروني</button><div class="auth-or">أو</div><button type="button" class="google-btn" onclick="loginWithGoogle()"><span class="g">G</span> المتابعة مع Google</button><div class="submit-error-box" id="authErrorBox"></div><button type="button" class="home-return-btn" style="margin-top:12px" onclick="goHome()">← رجوع بدون تسجيل دخول</button></div></section>
 
 <section class="screen active" id="homeScreen"><div class="promo-banner"><div class="promo-tag">🔥 عرض شحن الألعاب 🔥</div><div class="store-hero-name">𝔸𝕙𝕞𝕖𝕕 𝕊𝕥𝕠𝕣𝕖</div><h2 class="ff-ad-title">اشحن جواهر فري فاير الآن</h2><p class="ff-ad-desc">من 100 إلى 1000 جوهرة، دفع بنكك / فوري / ماي كاشي، ورقم طلب فوري.</p></div><div class="game-launch-card"><button type="button" class="game-icon-btn" onclick="showScreen('orderScreen')">💎</button><div class="instant-label">شحن فوري باستخدام ID</div><div class="instant-sub">اضغط على الماسة لبدء طلب الشحن</div></div></section>
 
@@ -153,13 +159,13 @@ label{display:block;font-weight:700;margin-bottom:7px}
 <section class="screen" id="profileScreen"><header class="store-header"><div class="store-name">الملف الشخصي</div></header><main class="card"><div class="profile-top"><div class="profile-avatar" id="profileAvatar">👤</div><div class="profile-name" id="profileNameVal">-</div><div class="profile-email-sub" id="profileEmailVal">-</div><button type="button" class="edit-profile-btn" onclick="openEditProfile()">✏️ تعديل الملف الشخصي</button></div><div class="info-row"><div style="color:#94a3b8;font-size:.78rem">اسم المستخدم</div><div class="info-val" id="profileNameRow">-</div></div><div class="info-row"><div style="color:#94a3b8;font-size:.78rem">البريد</div><div class="info-val" id="profileEmailRow">-</div></div><div class="info-row"><div style="color:#94a3b8;font-size:.78rem">نوع الحساب</div><div class="info-val" id="profileRoleVal">-</div></div><button type="button" class="home-return-btn" onclick="goHome()">العودة للرئيسية</button></main></section>
 
 <section class="screen" id="historyScreen"><header class="store-header"><div class="store-name">السجلات</div></header><main class="card"><div id="historyList">جاري التحميل...</div></main></section>
-<section class="screen" id="adminScreen"><header class="store-header"><div class="store-name">🛠️ لوحة الطلبات</div><p class="store-subtitle">للأدمن فقط - 100 طلب</p></header><main class="card"><div class="admin-filter" id="adminFilterBar"><button data-filter="all" class="active" onclick="loadAdmin('all')">الكل (100)</button><button data-filter="pending" onclick="loadAdmin('pending')">قيد المراجعة</button><button data-filter="accepted" onclick="loadAdmin('accepted')">مقبول ✅</button><button data-filter="rejected" onclick="loadAdmin('rejected')">مرفوض ❌</button></div><div id="adminCount" style="text-align:center;color:#fbbf24;font-weight:700;margin-bottom:10px"></div><div id="adminList"></div></main></section>
+<section class="screen" id="adminScreen"><header class="store-header"><div class="store-name">🛠️ لوحة الطلبات</div><p class="store-subtitle">للأدمن فقط - 100 طلب</p></header><main class="card"><div class="admin-search-box"><input type="text" id="adminOrderSearch" placeholder="ابحث برقم الطلب (مثال: 1001)..." oninput="onAdminSearchInput()" onkeydown="if(event.key==='Enter')runAdminSearch()"><button type="button" id="adminClearSearchBtn" class="admin-clear-btn hidden" onclick="clearAdminSearch()" title="مسح البحث" aria-label="مسح البحث">✕</button><button type="button" class="admin-search-btn" onclick="runAdminSearch()" title="بحث برقم الطلب" aria-label="بحث برقم الطلب">🔍</button></div><div class="admin-filter" id="adminFilterBar"><button type="button" data-filter="all" class="active" onclick="loadAdmin('all')">الكل (100)</button><button type="button" data-filter="pending" onclick="loadAdmin('pending')">قيد المراجعة</button><button type="button" data-filter="accepted" onclick="loadAdmin('accepted')">مقبول ✅</button><button type="button" data-filter="rejected" onclick="loadAdmin('rejected')">مرفوض ❌</button></div><div id="adminCount" style="text-align:center;color:#fbbf24;font-weight:700;margin-bottom:10px"></div><div id="adminList"></div></main></section>
 <section class="screen" id="successScreen"><div class="success-screen"><div class="order-number-pill" id="orderNumberDisplay">رقم الطلب: 1001</div><h2 style="margin-bottom:16px">شكراً لإستخدامكم موقع 𝔸𝕙𝕞𝕖𝕕 𝕊𝕥𝕠𝕣𝕖</h2><div style="background:#090d16;border-radius:16px;padding:15px;text-align:right;margin-bottom:18px"><div id="sumOrderNo"></div><div id="sumPlayerId"></div><div id="sumTier"></div><div id="sumPrice"></div><div id="sumPayment"></div></div><button type="button" class="new-order-btn" onclick="showScreen('orderScreen')">🔄 بدء طلب جديد</button><button type="button" class="home-return-btn" onclick="goHome()">العودة للرئيسية</button></div></section>
 </div>
 
 <div class="popup-overlay" id="copyPopup" onclick="closeCopyPopup()"><div class="popup-box" onclick="event.stopPropagation()"><div class="popup-icon">📋</div><div class="popup-title">تم نسخ الرقم بنجاح ✅</div><div class="popup-desc" id="copyPopupDesc"></div><button type="button" class="popup-btn" onclick="closeCopyPopup()">تم، فهمت ✅</button></div></div>
 
-<div class="popup-overlay" id="forgotPopup" onclick="closeForgotPopup()"><div class="popup-box" onclick="event.stopPropagation()"><div class="popup-icon lock">🔒</div><div class="popup-title">نسيت كلمة السر؟</div><div class="popup-desc">اكتب بريدك الإلكتروني وسنرسل لك رابط إعادة تعيين كلمة السر</div><div style="text-align:right;margin-bottom:14px"><label>البريد الإلكتروني</label><input type="email" id="forgotEmail" placeholder="example@gmail.com"></div><div class="submit-error-box" id="forgotErrorBox" style="margin-bottom:10px"></div><button type="button" class="popup-btn" onclick="doResetPassword()">إرسال رابط الاستعادة ✅</button><button type="button" class="popup-btn-secondary" onclick="closeForgotPopup()">إلغاء</button></div></div>
+<div class="popup-overlay" id="forgotPopup" onclick="closeForgotPopup()"><div class="popup-box" onclick="event.stopPropagation()"><div class="popup-icon lock">🔒</div><div class="popup-title">نسيت كلمة السر؟</div><div class="popup-desc">إذا كنت تستخدم حساب Google، يمكنك استعادة كلمة المرور مباشرة من صفحة Google الرسمية، أو إرسال رابط استعادة إذا كنت تستخدم بريدًا وكلمة مرور.</div><button type="button" class="popup-btn" onclick="openGoogleRecovery()">فتح استعادة كلمة السر على Google 🌐</button><div style="text-align:right;margin:14px 0 10px"><label>أو أدخل بريدك لإرسال رابط استعادة</label><input type="email" id="forgotEmail" placeholder="example@gmail.com"></div><div class="submit-error-box" id="forgotErrorBox" style="margin-bottom:10px"></div><button type="button" class="popup-btn-secondary" onclick="doResetPassword()">إرسال رابط الاستعادة بالبريد ✅</button><button type="button" class="popup-btn-secondary" onclick="closeForgotPopup()">إلغاء</button></div></div>
 
 <div class="popup-overlay" id="editProfilePopup" onclick="closeEditProfile()"><div class="popup-box" onclick="event.stopPropagation()"><div class="popup-title">✏️ تعديل الملف الشخصي</div><div class="popup-desc">غير اسمك وصورتك</div><div class="profile-avatar" id="editAvatarPreview" style="width:90px;height:90px;font-size:42px">👤</div><div style="text-align:right;margin-bottom:10px"><label>اسم المستخدم</label><input type="text" id="editNameInput" placeholder="اكتب اسمك"></div><div style="text-align:right"><label>اختر صورة جاهزة</label><div class="avatar-grid" id="avatarGrid"></div></div><div style="text-align:right;margin-bottom:12px"><label>أو ارفع صورتك</label><div class="file-box"><input type="file" id="avatarFileInput" accept="image/*" onchange="onAvatarFile(this)"><div style="font-size:.78rem;color:#94a3b8;margin-top:6px">اختر صورة من تلفونك</div></div></div><div class="submit-error-box" id="editProfileError" style="margin-bottom:10px"></div><button type="button" class="popup-btn" onclick="saveProfile()">حفظ التغييرات ✅</button><button type="button" class="popup-btn-secondary" onclick="closeEditProfile()">إلغاء</button></div></div>
 
@@ -207,7 +213,7 @@ function getRole(email){ return isAdmin(email) ? 'admin' : 'user'; }
 var AVATARS=['👤','💎','🔥','👑','🎮','😎','🦁','🐺','⚡','🌟','🎯','💙'];
 var tierPrices={'100 جوهرة':'10000 جنيه','200 جوهرة':'20000 جنيه','300 جوهرة':'30000 جنيه','400 جوهرة':'40000 جنيه','500 جوهرة':'50000 جنيه','600 جوهرة':'60000 جنيه','700 جوهرة':'70000 جنيه','800 جوهرة':'80000 جنيه','900 جوهرة':'90000 جنيه','1000 جوهرة':'100000 جنيه'};
 var paymentAccounts={'بنكك':{title:'بيانات حساب بنكك',number:'8007084',holder:'عبدالعظيم العوض'},'فوري':{title:'بيانات حساب فوري',number:'52365656',holder:'احمد محمد ياسين'},'ماي كاشي':{title:'بيانات حساب ماي كاشي',number:'402003268',holder:'احمد عبدالعظيم'}};
-var currentUser=null, pendingAfterLogin=false, selectedTier='', selectedPayment='', receiptFile=null, receiptDataUrl='', authMode='login', adminFilter='all', tempAvatar='', tempAvatarImg='';
+var currentUser=null, pendingAfterLogin=false, selectedTier='', selectedPayment='', receiptFile=null, receiptDataUrl='', authMode='login', adminFilter='all', adminSearchQuery='', adminCachedOrders=[], tempAvatar='', tempAvatarImg='';
 
 function $(id){ return document.getElementById(id); }
 function getOrders(){ try{ return JSON.parse(localStorage.getItem('ahmed_orders')||'[]'); }catch(e){ return []; } }
@@ -406,7 +412,8 @@ function onAvatarFile(input){
       var canvas=document.createElement('canvas');
       canvas.width=Math.round(img.width*scale);
       canvas.height=Math.round(img.height*scale);
-      canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+      var ctx=canvas.getContext('2d');
+      ctx.drawImage(img,0,0,canvas.width,canvas.height);
       tempAvatarImg=canvas.toDataURL('image/jpeg',0.7);
       tempAvatar='';
       renderAvatar($('editAvatarPreview'), {avatar:'', avatarImg:tempAvatarImg});
@@ -441,11 +448,16 @@ async function loginWithGoogle(){
   }
 }
 
+function openGoogleRecovery(){
+  window.open("https://accounts.google.com/signin/recovery", "_blank", "noopener,noreferrer");
+}
+
 function openForgotPopup(){
   var em=$('authEmail').value.trim();
   if(em) $('forgotEmail').value=em;
   $('forgotErrorBox').classList.remove('show');
   $('forgotPopup').classList.add('show');
+  openGoogleRecovery();
 }
 function closeForgotPopup(){ $('forgotPopup').classList.remove('show'); }
 
@@ -535,6 +547,56 @@ async function loadHistory(){
   }
 }
 
+function renderAdminOrders(){
+  var list=adminCachedOrders.slice();
+  if(adminFilter==='pending') list=list.filter(function(o){ return o.status==='pending'; });
+  if(adminFilter==='accepted') list=list.filter(function(o){ return o.status==='accepted'; });
+  if(adminFilter==='rejected') list=list.filter(function(o){ return o.status==='rejected'; });
+  var q=adminSearchQuery.trim().toLowerCase();
+  if(q){
+    list=list.filter(function(o){
+      return String(o.order_no||'').toLowerCase().indexOf(q)!==-1;
+    });
+  }
+  $('adminCount').textContent=q
+    ? ('نتائج البحث عن "' + adminSearchQuery.trim() + '": ' + list.length + ' طلب')
+    : ('تم تحميل ' + list.length + ' طلب ✅');
+  if(!list.length){
+    $('adminList').innerHTML=q ? 'لا يوجد طلب مطابق لرقم البحث' : 'لا توجد طلبات في هذا القسم';
+    return;
+  }
+  $('adminList').innerHTML='';
+  list.forEach(function(o){
+    var d=document.createElement('div');
+    d.className='admin-card';
+    d.innerHTML='<div class="history-top"><span>طلب '+o.order_no+'</span><span>'+statusText(o.status)+'</span></div><div class="history-meta">الزبون: '+(o.user_email||'')+'<br>ID: '+o.player_id+'<br>الفئة: '+o.tier+'<br>المبلغ: '+o.price+'<br>الدفع: '+o.payment_method+'<br>التاريخ: '+(o.date||'')+'</div>'+(o.receipt?'<img loading="lazy" src="'+o.receipt+'">':'')+'<div class="admin-btns"><button type="button" class="btn-accept" onclick="setStatus(\''+o.id+'\',\'accepted\')">قبول ✅</button><button type="button" class="btn-reject" onclick="setStatus(\''+o.id+'\',\'rejected\')">رفض ❌</button></div>';
+    $('adminList').appendChild(d);
+  });
+}
+
+function onAdminSearchInput(){
+  adminSearchQuery=$('adminOrderSearch').value;
+  $('adminClearSearchBtn').classList.toggle('hidden', !adminSearchQuery.trim());
+  renderAdminOrders();
+}
+
+function runAdminSearch(){
+  adminSearchQuery=$('adminOrderSearch').value;
+  $('adminClearSearchBtn').classList.toggle('hidden', !adminSearchQuery.trim());
+  if(!adminCachedOrders.length){
+    loadAdmin(adminFilter);
+    return;
+  }
+  renderAdminOrders();
+}
+
+function clearAdminSearch(){
+  $('adminOrderSearch').value='';
+  adminSearchQuery='';
+  $('adminClearSearchBtn').classList.add('hidden');
+  renderAdminOrders();
+}
+
 async function loadAdmin(filter){
   adminFilter=filter;
   var btns=document.querySelectorAll('#adminFilterBar button');
@@ -545,19 +607,8 @@ async function loadAdmin(filter){
     var all=[];
     snap.forEach(function(d){ all.push({id:d.id,...d.data()}); });
     all.sort(function(a,b){ return (b.created_at||0)-(a.created_at||0); });
-    all=all.slice(0,100);
-    if(filter==='pending') all=all.filter(function(o){ return o.status==='pending'; });
-    if(filter==='accepted') all=all.filter(function(o){ return o.status==='accepted'; });
-    if(filter==='rejected') all=all.filter(function(o){ return o.status==='rejected'; });
-    $('adminCount').textContent='تم تحميل '+all.length+' طلب ✅';
-    if(!all.length){ $('adminList').innerHTML='لا توجد طلبات في هذا القسم'; return; }
-    $('adminList').innerHTML='';
-    all.forEach(function(o){
-      var d=document.createElement('div');
-      d.className='admin-card';
-      d.innerHTML='<div class="history-top"><span>طلب '+o.order_no+'</span><span>'+statusText(o.status)+'</span></div><div class="history-meta">الزبون: '+(o.user_email||'')+'<br>ID: '+o.player_id+'<br>الفئة: '+o.tier+'<br>المبلغ: '+o.price+'<br>الدفع: '+o.payment_method+'<br>التاريخ: '+(o.date||'')+'</div>'+(o.receipt?'<img loading="lazy" src="'+o.receipt+'">':'')+'<div class="admin-btns"><button type="button" class="btn-accept" onclick="setStatus(\''+o.id+'\',\'accepted\')">قبول ✅</button><button type="button" class="btn-reject" onclick="setStatus(\''+o.id+'\',\'rejected\')">رفض ❌</button></div>';
-      $('adminList').appendChild(d);
-    });
+    adminCachedOrders=all.slice(0,100);
+    renderAdminOrders();
   }catch(e){
     $('adminList').innerHTML='تعذر تحميل الطلبات من قاعدة البيانات';
   }
@@ -566,7 +617,8 @@ async function loadAdmin(filter){
 async function setStatus(id,st){
   try{
     await updateDoc(doc(db,"orders",id),{status:st});
-    loadAdmin(adminFilter);
+    adminCachedOrders=adminCachedOrders.map(function(o){ return o.id===id ? {...o, status:st} : o; });
+    renderAdminOrders();
     showToast('✅ تم تحديث حالة الطلب');
   }catch(e){
     showToast('❌ تعذر تحديث الحالة');
@@ -639,6 +691,7 @@ window.closeEditProfile=closeEditProfile;
 window.onAvatarFile=onAvatarFile;
 window.saveProfile=saveProfile;
 window.loginWithGoogle=loginWithGoogle;
+window.openGoogleRecovery=openGoogleRecovery;
 window.openForgotPopup=openForgotPopup;
 window.closeForgotPopup=closeForgotPopup;
 window.doResetPassword=doResetPassword;
@@ -647,6 +700,9 @@ window.doLogout=doLogout;
 window.goProfile=goProfile;
 window.goHistory=goHistory;
 window.goAdmin=goAdmin;
+window.onAdminSearchInput=onAdminSearchInput;
+window.runAdminSearch=runAdminSearch;
+window.clearAdminSearch=clearAdminSearch;
 window.loadAdmin=loadAdmin;
 window.setStatus=setStatus;
 window.onPayClick=onPayClick;
@@ -677,26 +733,4 @@ window.onPayClick=onPayClick;
     b.innerHTML='<span>'+k+'</span><span>'+v.number+'</span>';
     b.onclick=function(){
       selectedPayment=k;
-      $('paymentTriggerText').textContent=k;
-      $('paymentTrigger').classList.remove('placeholder');
-      $('paymentInfoTitle').textContent=v.title;
-      $('accountNumberText').textContent=v.number;
-      $('accountHolderText').textContent=v.holder;
-      $('paymentInfoBox').classList.add('active');
-      $('paymentDropdown').classList.remove('open');
-    };
-    pm.appendChild(b);
-  });
-})();
-
-onAuthStateChanged(auth, function(fbUser){
-  if(fbUser && fbUser.email){
-    handleAuthenticatedUser(fbUser);
-  } else {
-    currentUser=null;
-    updateAuthUI();
-  }
-});
-</script>
-</body>
-  </html>
+      $('paymentTriggerText')
